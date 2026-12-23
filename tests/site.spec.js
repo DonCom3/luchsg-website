@@ -73,7 +73,7 @@ test('warehouse has an instant preview and optional working 3D model', async ({ 
   await page.locator('#model-load').scrollIntoViewIfNeeded();
   await page.locator('#model-load').click();
   await expect(page.locator('.model-view')).toHaveClass(/is-ready/, { timeout: 15000 });
-  expect(await canvas.evaluate(el => getComputedStyle(el).opacity)).toBe('1');
+  await expect(canvas).toHaveCSS('opacity', '1');
 
   await page.locator('[data-layer="sprinkler"]').click();
   await expect(page.locator('[data-layer="sprinkler"]')).not.toHaveClass(/active/);
