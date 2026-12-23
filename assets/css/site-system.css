@@ -886,3 +886,15 @@ body.warehouse-home, body.seo-page {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Final responsive rules for the progressive warehouse viewer */
+@media(max-width:700px){
+  .model-view{height:clamp(290px,78vw,420px)}
+  .model-controls{left:12px;right:12px;top:auto;bottom:12px;max-width:none;flex-wrap:wrap}
+  .model-controls button{min-height:40px}
+  .model-controls .model-load-button{flex:1 1 100%}
+  .model-corner{font-size:7px}
+  .model-corner-a{top:12px;left:12px}
+  .model-corner-b{right:12px;bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){.model-preview,#warehouse3d{transition:none}}
