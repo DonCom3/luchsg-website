@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+let THREE;
 (()=>{
 const canvas=document.querySelector('#warehouse3d');if(!canvas)return;
 const loading=document.querySelector('#model-loading');
@@ -13,7 +13,7 @@ function point(g,x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,14
 function build(){
 scene=new THREE.Scene();scene.background=new THREE.Color(0x1b251e);scene.fog=new THREE.Fog(0x1b251e,45,95);
 camera=new THREE.PerspectiveCamera(42,1,.1,180);camera.position.set(34,27,37);
-renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia("(max-width: 700px)").matches?1.25:1.75));renderer.shadowMap.enabled=!matchMedia("(max-width: 700px)").matches;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 scene.add(new THREE.HemisphereLight(0xe8f0e5,0x29352c,2.1));
 const sun=new THREE.DirectionalLight(0xffe7c0,3.2);sun.position.set(-18,34,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
 const fill=new THREE.DirectionalLight(0x9fc8df,1.1);fill.position.set(20,15,-25);scene.add(fill);
@@ -46,7 +46,9 @@ for(let x=-15;x<=15;x+=5)for(let z=-9;z<=9;z+=6){pipe(F,[x,9.3,z],[x,9.65,z],.05
 for(let x=-8;x<=8;x+=4)for(let z=-7;z<=2;z+=4){point(F,x,5.15,z,.19,materials.detector);pipe(F,[x,5.2,z],[x,5.55,z],.04,materials.orange)}
 pipe(F,[-17,8.8,-10],[17,8.8,-10],.07,materials.orange);pipe(F,[-17,8.8,-10],[-17,8.8,10],.07,materials.orange);pipe(F,[17,8.8,-10],[17,8.8,10],.07,materials.orange);
 for(const x of [-17,17])for(const z of [-10,10])point(F,x,8.8,z,.16,materials.orange);
-// Звуковые и световые оповещатели в составе общего комплекса\nfor(const x of [-14,-7,0,7,14]){box(F,x,7.4,11,.75,.32,.5,materials.orange);point(F,x,7.7,11,.12,materials.detector)}\n// Шкаф пожарной автоматики и ручные извещатели у выходов
+// Звуковые и световые оповещатели в составе общего комплекса
+for(const x of [-14,-7,0,7,14]){box(F,x,7.4,11,.75,.32,.5,materials.orange);point(F,x,7.7,11,.12,materials.detector)}
+// Шкаф пожарной автоматики и ручные извещатели у выходов
 box(F,-17,1.5,0,.8,2,.55,materials.orange);box(F,17,1.5,0,.8,2,.55,materials.orange);
 for(const z of [-10,10])box(F,-18,1.4,z,.18,.5,.18,materials.red);
 // Автоматическое пожаротушение: магистрали и ответвления
@@ -85,7 +87,8 @@ resize();loading.classList.add('hidden');
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 function updateCamera(){const radius=47/zoom;const x=radius*Math.cos(rotX)*Math.sin(rotY),z=radius*Math.cos(rotX)*Math.cos(rotY),y=radius*Math.sin(-rotX);camera.position.set(x,y+5,z);camera.lookAt(0,4.7,0)}
 function animate(){requestAnimationFrame(animate);if(!renderer)return;updateCamera();const t=performance.now()*.001;groups.fire.children.forEach((o,i)=>{if(o.geometry&&o.geometry.type==='SphereGeometry'){const s=1+Math.sin(t*2+i)*.08;o.scale.setScalar(s)}});renderer.render(scene,camera)}
-try{build();animate()}catch(e){loading.innerHTML='НЕ УДАЛОСЬ ЗАГРУЗИТЬ ТРЁХМЕРНУЮ МОДЕЛЬ';console.error(e)}
+async function startModel(){try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');build();animate()}catch(e){loading.textContent='Трёхмерная модель недоступна на этом устройстве. Состав систем описан в разделе услуг.';console.error(e)}}
+if('IntersectionObserver'in window){const modelObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){modelObserver.disconnect();startModel()}},{rootMargin:'500px'});modelObserver.observe(canvas)}else{startModel()}
 window.addEventListener('resize',resize);
 canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY-=(e.clientX-lastX)*.008;rotX=Math.max(-1.15,Math.min(.2,rotX+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
@@ -95,9 +98,4 @@ document.querySelector('#model-reset')?.addEventListener('click',()=>{rotX=-.48;
 document.querySelector('#model-zoom-in')?.addEventListener('click',()=>zoom=Math.min(1.65,zoom*1.12));
 document.querySelector('#model-zoom-out')?.addEventListener('click',()=>zoom=Math.max(.65,zoom/1.12));
 document.querySelectorAll('.layer-btn').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.layer;const active=btn.classList.toggle('active');groups[key].visible=active;btn.querySelector('b').textContent=active?'ВКЛ':'ВЫКЛ'}));
-const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav-ru');toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'ЗАКРЫТЬ':'МЕНЮ'});
-document.querySelectorAll('.nav-ru a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');if(toggle)toggle.textContent='МЕНЮ'}));
-const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
-const revealTargets=document.querySelectorAll('.section-top,.process-card,.service-card-ru,.regional-inner,.contact-inner,.numbers-grid>div');revealTargets.forEach(el=>el.classList.add('reveal'));const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>io.observe(el));
-const counters=document.querySelectorAll('[data-count]');const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,end=Number(el.dataset.count);let start=0;const duration=900,begin=performance.now();function tick(now){const p=Math.min(1,(now-begin)/duration);el.textContent=String(Math.round(end*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);counterObserver.unobserve(el)}),{threshold:.5});counters.forEach(el=>counterObserver.observe(el));
 })();
