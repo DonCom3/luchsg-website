@@ -58,6 +58,9 @@ test('warehouse has an instant preview and optional working 3D model', async ({ 
   const canvas = page.locator('#warehouse3d');
   expect(await canvas.evaluate(el => getComputedStyle(el).opacity)).toBe('0');
 
+  const rejectCookies = page.getByRole('button', { name: 'Отклонить необязательные' });
+  if (await rejectCookies.isVisible()) await rejectCookies.click();
+  await page.locator('#model-load').scrollIntoViewIfNeeded();
   await page.locator('#model-load').click();
   await expect(page.locator('.model-view')).toHaveClass(/is-ready/, { timeout: 15000 });
   expect(await canvas.evaluate(el => getComputedStyle(el).opacity)).toBe('1');
