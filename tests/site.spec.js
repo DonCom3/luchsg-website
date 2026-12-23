@@ -33,15 +33,19 @@ test('navigation and layout fit common mobile and tablet widths', async ({ page 
         page: document.documentElement.scrollWidth
       }));
       if (dimensions.page > dimensions.viewport + 1) {
-        const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')].map(el => {
-          const r = el.getBoundingClientRect();
-          return { tag: el.tagName, id: el.id, className: String(el.className || '').slice(0, 100), text: (el.textContent || '').trim().slice(0, 80),
-            parent: el.parentElement ? el.parentElement.tagName + '.' + String(el.parentElement.className || '') : '',
-            left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), width: Math.round(r.width),
-            display: getComputedStyle(el).display, position: getComputedStyle(el).position,
-            scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
-        }).filter(x => x.right > innerWidth + 1 || x.left < -1)
-          .sort((a,b) => b.right-a.right).slice(0,12));
+        const offenders = await page.evaluate(() => {
+          const elements = [...document.querySelectorAll('html,body,body *')].map(el => {
+            const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+            return { tag: el.tagName, id: el.id, className: String(el.className || '').slice(0, 100), text: (el.textContent || '').trim().slice(0, 80),
+              parent: el.parentElement ? el.parentElement.tagName + '.' + String(el.parentElement.className || '') : '',
+              left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), width: Math.round(r.width),
+              display: cs.display, position: cs.position, overflowX: cs.overflowX,
+              scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
+              before: getComputedStyle(el,'::before').content, after: getComputedStyle(el,'::after').content };
+          });
+          return { roots: elements.slice(0,2), wideScrollers: elements.filter(x => x.scrollWidth > x.clientWidth + 1).sort((a,b)=>b.scrollWidth-a.scrollWidth).slice(0,15),
+            outside: elements.filter(x => x.right > innerWidth + 1 || x.left < -1).sort((a,b)=>b.right-a.right).slice(0,15) };
+        });
         console.log('HORIZONTAL_OVERFLOW', width, path, JSON.stringify(offenders));
       }
       expect(dimensions.page, width + 'px ' + path).toBeLessThanOrEqual(dimensions.viewport + 1);
