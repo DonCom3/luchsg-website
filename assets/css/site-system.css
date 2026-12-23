@@ -1146,3 +1146,24 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Compact service cards: long Russian headings must wrap inside their grid column. */
+@media (max-width: 380px) {
+  .seo-page .service-hub-card {
+    min-width: 0;
+    width: 100%;
+    padding: 18px 14px;
+  }
+  .seo-page .service-hub-card h2 {
+    max-width: 100%;
+    font-size: 19px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .seo-page .service-hub-card p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
