@@ -32,10 +32,10 @@
 <div class="section-top"><div><div class="eyebrow-ru">ИНЖЕНЕРИЯ В ОБЪЁМЕ</div><h2>Один объект.<br><em>Все системы.</em></h2></div><p>Интерактивная модель складского здания с мезонином. Включайте и отключайте инженерные слои, вращайте модель и рассматривайте взаимное расположение оборудования.</p></div>
 <div class="model-frame">
 <div class="model-toolbar"><div><span class="model-status"></span> УЧЕБНАЯ 3D-МОДЕЛЬ СКЛАДА</div><span>ПОВОРАЧИВАЙТЕ МОДЕЛЬ МЫШЬЮ ИЛИ ПАЛЬЦЕМ</span></div>
-<div class="model-view"><canvas id="warehouse3d" aria-label="Трёхмерная модель склада с мезонином и инженерными системами"></canvas>
-<div class="model-loading" id="model-loading"><span></span> ЗАГРУЗКА ТРЁХМЕРНОЙ МОДЕЛИ</div>
+<div class="model-view"><img class="model-preview" src="/assets/images/warehouse-isometric.svg" alt="Изометрическая схема склада с мезонином, стеллажами и инженерными системами"><canvas id="warehouse3d" aria-label="Трёхмерная модель склада с мезонином и инженерными системами"></canvas>
+<div class="model-loading hidden" id="model-loading" role="status" aria-live="polite"><span></span> ЗАГРУЗКА ТРЁХМЕРНОЙ МОДЕЛИ</div>
 <div class="model-corner model-corner-a">СКЛАДСКОЕ ЗДАНИЕ<br>МЕЗОНИН · СТЕЛЛАЖИ</div><div class="model-corner model-corner-b">ОБЪЁМНАЯ МОДЕЛЬ<br>НЕ РАБОЧИЙ ПРОЕКТ</div>
-<div class="model-controls"><button type="button" id="model-reset">Исходный вид</button><button type="button" id="model-zoom-in" aria-label="Приблизить модель">Приблизить</button><button type="button" id="model-zoom-out" aria-label="Отдалить модель">Отдалить</button></div>
+<div class="model-controls"><button type="button" id="model-load" class="model-load-button">Включить 3D-модель</button><button type="button" id="model-reset">Исходный вид</button><button type="button" id="model-zoom-in" aria-label="Приблизить модель">Приблизить</button><button type="button" id="model-zoom-out" aria-label="Отдалить модель">Отдалить</button></div>
 </div>
 <div class="layers-panel"><div class="layers-heading"><span>ИНЖЕНЕРНЫЕ СЛОИ</span><span>ВЫБЕРИТЕ, ЧТО ПОКАЗАТЬ</span></div>
 <div class="layer-buttons">
