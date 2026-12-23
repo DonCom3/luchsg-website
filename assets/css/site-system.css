@@ -1084,3 +1084,8 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
   .footer-bottom>*{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .footer-bottom>span{display:block;width:100%}
 }
+
+@media(max-width:700px){
+  .footer-ru .footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:100%}
+  .footer-ru .footer-bottom span{display:block!important;width:100%!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+}
