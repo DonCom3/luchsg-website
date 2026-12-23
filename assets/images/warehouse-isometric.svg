@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">Изометрическая схема склада с мезонином и инженерными системами</title>
+<desc id="d">Демонстрационная объёмная схема складского здания: несущий каркас, стеллажи, мезонин, трубопроводы пожаротушения, воздуховоды и кабельные трассы.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#25332b"/><stop offset="1" stop-color="#111a15"/></linearGradient>
+ <linearGradient id="floor" x2="1" y2="1"><stop stop-color="#64756a"/><stop offset="1" stop-color="#29382f"/></linearGradient>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#b6c0b4" stop-opacity=".25"/><stop offset="1" stop-color="#d8dfd3" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#f0d18a"/><stop offset="1" stop-color="#a77c37"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="700" fill="url(#bg)"/>
+<g opacity=".18" stroke="#9eac9f" stroke-width="1"><path d="M0 590H1200M0 630H1200M0 670H1200M80 0V700M160 0V700M240 0V700M320 0V700M400 0V700M480 0V700M560 0V700M640 0V700M720 0V700M800 0V700M880 0V700M960 0V700M1040 0V700M1120 0V700"/></g>
+<!-- slab -->
+<path d="M145 455 590 205 1050 430 600 665Z" fill="url(#floor)" stroke="#b5c2b5" stroke-opacity=".45" stroke-width="2"/>
+<path d="M145 455 600 665 600 680 145 470Z" fill="#1c2a22"/><path d="M600 665 1050 430 1050 445 600 680Z" fill="#293a30"/>
+<!-- frame -->
+<g fill="none" stroke="#b9c5b9" stroke-width="8" stroke-linejoin="round" opacity=".8">
+ <path d="M205 425V205L590 0?"/>
+</g>
+<g fill="none" stroke="#aab9ad" stroke-width="7" stroke-linejoin="round">
+ <path d="M205 425V205L600 0" opacity="0"/>
+ <path d="M205 425V225L590 20L990 220V430"/>
+ <path d="M205 225 600 430 990 220"/>
+ <path d="M205 335 600 540 990 330"/>
+ <path d="M205 425 600 630 990 420"/>
+ <path d="M205 225V425M330 160V490M460 95V555M600 20V630M730 85V565M860 150V500M990 220V430"/>
+ <path d="M205 225 330 290 460 225 600 300 730 235 860 300 990 220" opacity=".4"/>
+</g>
+<!-- translucent roof/back walls -->
+<path d="M205 225 600 20 990 220 600 430Z" fill="url(#wall)" stroke="#d4ddd2" stroke-opacity=".22"/>
+<path d="M205 225 600 430 600 630 205 425Z" fill="#7b8b7d" fill-opacity=".08" stroke="#c5d0c4" stroke-opacity=".2"/>
+<path d="M600 430 990 220 990 420 600 630Z" fill="#aebbae" fill-opacity=".05" stroke="#c5d0c4" stroke-opacity=".2"/>
+<!-- mezzanine -->
+<path d="M330 335 600 195 860 330 590 475Z" fill="#8d9b8e" fill-opacity=".4" stroke="#e0c58c" stroke-width="3"/>
+<path d="M330 335V365L590 505V475M590 475V505L860 360V330" fill="#5b6b5d" stroke="#b4c1b4" stroke-opacity=".7" stroke-width="2"/>
+<g stroke="#c4d0c3" stroke-width="4" fill="none"><path d="M350 350V430M405 380V460M460 410V490M515 440V520M570 470V550M625 455V535M680 425V505M735 395V475M790 365V445M845 335V415"/></g>
+<!-- racks -->
+<g stroke="#c99f61" stroke-width="5" fill="none">
+ <path d="M285 390V290L430 365V465M285 320 430 395M285 350 430 425M285 380 430 455"/>
+ <path d="M490 505V390L570 430V545M490 425 570 465M490 460 570 500"/>
+ <path d="M675 545V420L805 350V475M675 460 805 390M675 500 805 430"/>
+ <path d="M810 470V360L915 305V415M810 395 915 340M810 430 915 375"/>
+</g>
+<g fill="#d2a86d" opacity=".65"><path d="M295 295 420 360 420 378 295 313Z"/><path d="M295 330 420 395 420 413 295 348Z"/><path d="M500 395 560 426 560 444 500 413Z"/><path d="M500 435 560 466 560 484 500 453Z"/><path d="M685 425 795 365 795 383 685 443Z"/><path d="M685 465 795 405 795 423 685 483Z"/></g>
+<!-- fire sprinkler pipework -->
+<g fill="none" stroke="#e45c4d" stroke-width="8" stroke-linecap="round" filter="url(#glow)">
+ <path d="M260 245 600 420 930 250"/><path d="M330 210 330 265M460 145 460 330M600 75 600 390M730 140 730 355M860 205 860 320"/>
+</g>
+<g fill="#f3a08c" stroke="#5d2a25" stroke-width="2"><circle cx="330" cy="265" r="7"/><circle cx="460" cy="330" r="7"/><circle cx="600" cy="390" r="7"/><circle cx="730" cy="355" r="7"/><circle cx="860" cy="320" r="7"/></g>
+<!-- ventilation -->
+<g fill="none" stroke="#6eadd0" stroke-width="13" stroke-linejoin="round"><path d="M260 300 600 475 940 295"/><path d="M410 225 410 385M600 125V475M790 225V375"/></g>
+<g fill="#91c5df" stroke="#243d4a" stroke-width="2"><rect x="395" y="376" width="30" height="18" transform="rotate(27 395 376)"/><rect x="585" y="464" width="30" height="18" transform="rotate(27 585 464)"/></g>
+<!-- cable routes -->
+<g fill="none" stroke="url(#gold)" stroke-width="6" stroke-dasharray="12 7"><path d="M240 275 600 455 960 270"/><path d="M360 240 360 360M530 325 530 445M710 330 710 425M880 250 880 340"/></g>
+<!-- lights -->
+<g fill="#ffe5a5" filter="url(#glow)"><circle cx="420" cy="190" r="6"/><circle cx="600" cy="100" r="6"/><circle cx="780" cy="190" r="6"/><circle cx="510" cy="280" r="5"/><circle cx="700" cy="280" r="5"/></g>
+<!-- labels -->
+<g font-family="Arial,sans-serif" fill="#e9eee6" font-size="15" letter-spacing="2"><text x="70" y="70">ИНЖЕНЕРНАЯ СХЕМА / 01</text><text x="70" y="98" fill="#aebbb0" font-size="11">СКЛАДСКОЕ ЗДАНИЕ · МЕЗОНИН · СИСТЕМЫ</text></g>
+<g font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5"><text x="930" y="565" fill="#f08c7e">ПОЖАРОТУШЕНИЕ</text><path d="M910 550 840 480" stroke="#e45c4d" stroke-width="2"/><text x="80" y="545" fill="#83c0df">ВЕНТИЛЯЦИЯ</text><path d="M210 530 320 430" stroke="#6eadd0" stroke-width="2"/><text x="900" y="625" fill="#e4c98f">КАБЕЛЬНЫЕ ТРАССЫ</text><path d="M880 605 810 505" stroke="#d9b66d" stroke-width="2"/></g>
+<rect x="1" y="1" width="1198" height="698" fill="none" stroke="#c4d0c4" stroke-opacity=".18"/>
+</svg>
