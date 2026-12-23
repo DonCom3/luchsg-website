@@ -1,0 +1,12 @@
+{
+  "name": "luchsg-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for ООО ЛучСтрой Групп",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
