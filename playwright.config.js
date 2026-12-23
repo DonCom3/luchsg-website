@@ -16,7 +16,7 @@ module.exports = defineConfig({
     screenshot: 'only-on-failure'
   },
   webServer: {
-    command: 'node server.js',
+    command: 'PORT=4173 node server.js',
     url: 'http://127.0.0.1:4173',
     env: { PORT: '4173' },
     reuseExistingServer: !process.env.CI,
