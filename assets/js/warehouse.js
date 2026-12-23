@@ -3,9 +3,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 const canvas=document.querySelector('#warehouse3d');if(!canvas)return;
 const loading=document.querySelector('#model-loading');
 let renderer,scene,camera,root,drag=false,lastX=0,lastY=0,rotX=-.48,rotY=.72,zoom=1.0;
-const groups={structure:new THREE.Group(),fire:new THREE.Group(),sprinkler:new THREE.Group(),smoke:new THREE.Group(),ventilation:new THREE.Group(),cable:new THREE.Group()};
+const groups={structure:new THREE.Group(),fire:new THREE.Group(),sprinkler:new THREE.Group(),smoke:new THREE.Group(),ventilation:new THREE.Group(),cable:new THREE.Group(),water:new THREE.Group(),power:new THREE.Group()};
 const mat=(color,roughness=.7,metalness=.1,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,metalness,transparent,opacity,side:transparent?THREE.DoubleSide:THREE.FrontSide});
-const materials={concrete:mat(0xb9bdb3,.9),steel:mat(0x78877d,.55,.65),rack:mat(0x9a8060,.65,.45),floor:mat(0x657168,.9),red:mat(0xe4513e,.35,.5),orange:mat(0xd9a34d,.4,.5),blue:mat(0x69a8c9,.45,.4),white:mat(0xd9ded4,.55,.3),detector:mat(0xf0eee4,.4,.1),glass:mat(0x9eb8b0,.3,.2,true,.16),dark:mat(0x202923,.8)};
+const materials={concrete:mat(0xb9bdb3,.9),steel:mat(0x78877d,.55,.65),rack:mat(0x9a8060,.65,.45),floor:mat(0x657168,.9),red:mat(0xe4513e,.35,.5),orange:mat(0xd9a34d,.4,.5),blue:mat(0x69a8c9,.45,.4),white:mat(0xd9ded4,.55,.3),water:mat(0x54a9a0,.4,.45),power:mat(0xf0d78b,.35,.2),detector:mat(0xf0eee4,.4,.1),glass:mat(0x9eb8b0,.3,.2,true,.16),dark:mat(0x202923,.8)};
 function box(g,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
 function pipe(g,a,b,r,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),m);mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;g.add(mesh);return mesh}
 function beam(g,a,b,r,m){return pipe(g,a,b,r,m)}
@@ -18,7 +18,7 @@ scene.add(new THREE.HemisphereLight(0xe8f0e5,0x29352c,2.1));
 const sun=new THREE.DirectionalLight(0xffe7c0,3.2);sun.position.set(-18,34,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
 const fill=new THREE.DirectionalLight(0x9fc8df,1.1);fill.position.set(20,15,-25);scene.add(fill);
 root=new THREE.Group();scene.add(root);Object.values(groups).forEach(g=>root.add(g));
-const S=groups.structure,F=groups.fire,SP=groups.sprinkler,SM=groups.smoke,V=groups.ventilation,C=groups.cable;
+const S=groups.structure,F=groups.fire,SP=groups.sprinkler,SM=groups.smoke,V=groups.ventilation,C=groups.cable,W=groups.water,P=groups.power;
 // Плита и разметка склада
 box(S,0,-.35,0,38,.7,26,materials.floor);
 const grid=new THREE.GridHelper(38,38,0x829084,0x526056);grid.position.y=.02;S.add(grid);
@@ -63,6 +63,20 @@ box(V,-16,10,0,2.5,1.5,3,materials.white);
 // Кабельные трассы: лотки вдоль пролётов и спуски к оборудованию
 for(const z of [-10,0,10]){box(C,0,8.2,z,34,.12,.42,materials.orange);for(const x of [-15,-10,-5,0,5,10,15])beam(C,[x,8.1,z],[x,8.8,z],.035,materials.orange)}
 for(const x of [-12,0,12]){box(C,x,5.8,0,.35,.12,18,materials.orange);pipe(C,[x,5.8,0],[x,1.2,0],.045,materials.orange)}
+// Внутренний противопожарный водопровод: магистраль, стояки и шкафы
+pipe(W,[-17,2.1,-10],[17,2.1,-10],.13,materials.water);
+pipe(W,[-17,2.1,10],[17,2.1,10],.13,materials.water);
+pipe(W,[-17,2.1,-10],[-17,2.1,10],.13,materials.water);
+pipe(W,[17,2.1,-10],[17,2.1,10],.13,materials.water);
+for(const x of [-12,0,12]){pipe(W,[x,2.1,-10],[x,2.1,10],.09,materials.water);for(const z of [-10,10]){pipe(W,[x,2.1,z],[x,1.4,z],.06,materials.water);box(W,x,1.2,z,.8,1.2,.35,materials.water)}}
+// Электроснабжение и освещение: светильники, распределительный щит и магистраль
+box(P,-17,2.2,0,.9,2.2,.6,materials.power);
+pipe(P,[-17,8.5,0],[17,8.5,0],.07,materials.power);
+for(const x of [-15,-10,-5,0,5,10,15])for(const z of [-8,0,8]){
+box(P,x,10.8,z,1.8,.18,.75,materials.power);
+point(P,x,10.65,z,.14,materials.power);
+pipe(P,[x,8.5,z],[x,10.65,z],.035,materials.power);
+}
 // Основание и мягкие тени
 const base=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x172019,1));base.rotation.x=-Math.PI/2;base.position.y=-.75;base.receiveShadow=true;scene.add(base);
 const target=new THREE.Vector3(0,4.7,0);root.position.y=0;camera.lookAt(target);
