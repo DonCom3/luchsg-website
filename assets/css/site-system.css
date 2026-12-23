@@ -1069,3 +1069,9 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
   .model-controls{top:12px;bottom:auto;left:auto;right:12px;max-width:62%;width:auto}
   .model-controls .model-load-button{flex:1 1 100%}
 }
+
+/* Prevent the fixed-diameter service-area ring from widening narrow screens */
+@media(max-width:380px){
+  .ring-three{width:min(360px,calc(100vw - 48px))}
+  .region-map{overflow:clip;contain:paint}
+}
