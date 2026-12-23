@@ -1118,3 +1118,31 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Verified narrow-phone layout: prevent long Russian headings and process cards from widening the page. */
+@media (max-width: 380px) {
+  .hero-ru .hero-content h1 {
+    max-width: 100%;
+    font-size: clamp(30px, 9vw, 36px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .process-track {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .process-card,
+  .process-card:nth-child(2n) {
+    min-width: 0;
+    padding: 20px 16px;
+    border-right: 0;
+  }
+  .process-card h3,
+  .process-card p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
