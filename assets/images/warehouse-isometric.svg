@@ -14,9 +14,6 @@
 <path d="M145 455 590 205 1050 430 600 665Z" fill="url(#floor)" stroke="#b5c2b5" stroke-opacity=".45" stroke-width="2"/>
 <path d="M145 455 600 665 600 680 145 470Z" fill="#1c2a22"/><path d="M600 665 1050 430 1050 445 600 680Z" fill="#293a30"/>
 <!-- frame -->
-<g fill="none" stroke="#b9c5b9" stroke-width="8" stroke-linejoin="round" opacity=".8">
- <path d="M205 425V205L590 0?"/>
-</g>
 <g fill="none" stroke="#aab9ad" stroke-width="7" stroke-linejoin="round">
  <path d="M205 425V205L600 0" opacity="0"/>
  <path d="M205 425V225L590 20L990 220V430"/>
