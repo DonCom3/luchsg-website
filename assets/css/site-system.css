@@ -1079,3 +1079,8 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
 @media(max-width:380px){
   .topline-ru .wrap>span:nth-child(2){display:none}
 }
+
+@media(max-width:700px){
+  .footer-bottom>*{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .footer-bottom>span{display:block;width:100%}
+}
