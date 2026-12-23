@@ -47,3 +47,12 @@ button,a{-webkit-tap-highlight-color:rgba(216,181,106,.22);touch-action:manipula
  .nav{top:72px;padding:14px 20px 24px}
  .header__phone{display:none}
 }
+
+.case-card__visual--industrial{background:linear-gradient(135deg,#252c32,#59666d)}
+.case-card__visual--retail{background:linear-gradient(135deg,#282b31,#555b65)}
+.credential-panel{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:start;background:#fff;padding:36px;max-width:900px}
+.credential-panel__number{font-size:30px;font-weight:800;letter-spacing:-.06em;color:#a18347}
+.credential-panel h3{font-size:20px;margin:0 0 12px}
+.credential-panel p{font-size:12px;line-height:1.85;color:#777a7c;margin:0 0 16px;max-width:650px}
+.credential-panel a{font-size:12px;font-weight:800;color:#8a6c34;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.credential-panel{grid-template-columns:1fr;gap:14px;padding:24px}}
