@@ -11,7 +11,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
-  ".json": "application/json; charset=utf-8"
+  ".json": "application/json; charset=utf-8",\n  ".mjs": "text/javascript; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".avif": "image/avif", ".ico": "image/x-icon", ".woff2": "font/woff2"
 };
 
 http.createServer((req, res) => {
@@ -36,7 +36,7 @@ http.createServer((req, res) => {
     return res.end("Forbidden");
   }
 
-  fs.stat(file, (statError, stat) => {
+  const host = String(req.headers.host || "").split(":")[0].toLowerCase();\n  if (host === "www.luchsg.ru") { const url = new URL(req.url, "http://localhost"); res.writeHead(301, { Location: "https://luchsg.ru" + url.pathname + url.search, "Cache-Control": "public, max-age=3600" }); return res.end(); }\n\n  fs.stat(file, (statError, stat) => {
     if (statError || !stat.isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" });
       return res.end("Not found");
@@ -49,7 +49,7 @@ http.createServer((req, res) => {
       "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
       "Cache-Control": /\.(css|js|svg)$/.test(file) ? "public, max-age=3600" : "no-cache"
     };
-    res.writeHead(200, headers);
+    if (host.endsWith(".up.railway.app")) headers["X-Robots-Tag"] = "noindex, nofollow";\n    res.writeHead(200, headers);
     if (method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
   });
