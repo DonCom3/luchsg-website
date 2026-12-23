@@ -1189,3 +1189,28 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
     hyphens: auto;
   }
 }
+
+
+/* Last-loaded mobile overrides for service-page headings: keep emphasized line inside 288px content. */
+@media (max-width: 380px) {
+  .seo-page .inner-hero h1,
+  .seo-page .section-head h2 {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: clamp(27px, 8.4vw, 31px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.045em !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+  }
+  .seo-page .inner-hero h1 em,
+  .seo-page .section-head h2 em {
+    display: block !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+  }
+}
