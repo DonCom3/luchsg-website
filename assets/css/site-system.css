@@ -1064,3 +1064,8 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
 .model-view.is-ready #warehouse3d{pointer-events:auto}
 .model-controls{z-index:3}
 .model-loading{z-index:4}
+
+@media(max-width:700px){
+  .model-controls{top:12px;bottom:auto;left:auto;right:12px;max-width:62%;width:auto}
+  .model-controls .model-load-button{flex:1 1 100%}
+}
