@@ -138,7 +138,7 @@ main, section, article, header, footer, nav { min-width: 0; }
     margin: 24px 0 20px;
   }
   .hero-ru h1 br { display: none; }
-  .hero-description { font-size: 14px; line-height: 1.7; max-width: 100%; }
+  .hero-description { font-size: 15px; line-height: 1.65; max-width: 100%; }
   .hero-bottom { display: flex; align-items: flex-start; flex-direction: column; gap: 16px; margin-top: 26px; }
   .hero-bottom > span { font-size: 8px; line-height: 1.6; }
   .primary-btn { width: 100%; min-height: 48px; padding: 13px 16px; font-size: 11px; }
@@ -152,18 +152,18 @@ main, section, article, header, footer, nav { min-width: 0; }
     letter-spacing: -.055em;
   }
   .section-top > p { font-size: 13px; line-height: 1.75; }
-  .model-toolbar { padding: 12px; font-size: 8px; letter-spacing: .08em; }
+  .model-toolbar { padding: 12px; font-size: 10px; letter-spacing: .06em; }
   .model-toolbar > span { line-height: 1.5; }
   .model-view { height: clamp(280px, 92vw, 390px); }
   .model-controls { top: 10px; right: 10px; gap: 5px; }
-  .model-controls button { min-height: 34px; padding: 7px 9px; font-size: 9px; }
+  .model-controls button { min-height: 40px; padding: 8px 10px; font-size: 11px; }
   .model-corner { font-size: 6px; line-height: 1.5; }
   .layers-panel { padding: 16px 12px; }
   .layers-heading { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 8px; }
   .layer-buttons { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
-  .layer-btn { padding: 10px 8px; gap: 7px; min-height: 48px; font-size: 9px; line-height: 1.35; }
+  .layer-btn { padding: 10px 8px; gap: 7px; min-height: 48px; font-size: 11px; line-height: 1.35; }
   .layer-btn b { flex: 0 0 auto; font-size: 7px; }
-  .model-legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; font-size: 8px; line-height: 1.45; }
+  .model-legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; font-size: 10px; line-height: 1.45; }
   .model-disclaimer { font-size: 10px; line-height: 1.65; }
 
   .norms-section, .process-section, .services-section, .regional-section, .contact-section { padding-block: 66px; }
@@ -172,9 +172,9 @@ main, section, article, header, footer, nav { min-width: 0; }
   .norms-heading p { font-size: 13px; line-height: 1.75; }
   .norms-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
   .norm-card { min-height: 132px; padding: 15px 12px; }
-  .norm-card span { font-size: 7px; line-height: 1.5; }
+  .norm-card span { font-size: 9px; line-height: 1.5; }
   .norm-card strong { display: block; margin: 13px 0 7px; font-size: 14px; line-height: 1.2; }
-  .norm-card small { font-size: 9px; line-height: 1.45; }
+  .norm-card small { font-size: 10px; line-height: 1.45; }
   .numbers-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 14px; }
   .numbers-grid > div { min-width: 0; }
   .numbers-grid strong { font-size: clamp(22px,6vw,30px); overflow-wrap: anywhere; }
@@ -182,11 +182,11 @@ main, section, article, header, footer, nav { min-width: 0; }
   .process-track { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .process-card { padding: 18px 12px; }
   .process-card h3 { font-size: 16px; line-height: 1.25; }
-  .process-card p { font-size: 11px; line-height: 1.65; }
+  .process-card p { font-size: 13px; line-height: 1.6; }
   .service-cards { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .service-card-ru { padding: 20px; }
   .service-card-ru h3 { font-size: 22px; line-height: 1.2; }
-  .service-card-ru p { font-size: 12px; line-height: 1.7; }
+  .service-card-ru p { font-size: 14px; line-height: 1.65; }
   .regional-inner, .contact-inner { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .region-map { width: min(100%, 390px); margin-inline: auto; }
   .contact-panel { width: 100%; padding: 22px 18px; }
@@ -211,11 +211,12 @@ main, section, article, header, footer, nav { min-width: 0; }
     line-height: 1.08;
     letter-spacing: -.055em;
   }
-  .section-head > p, .section p, .statement p { font-size: 13px; line-height: 1.75; }
+  .section-head > p, .section p, .statement p { font-size: 14px; line-height: 1.7; }
   .detail-grid, .service-hub-grid, .service-systems, .case-grid,
   .contacts__grid, .contact-layout { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .detail-card, .service-hub-card { min-height: 0; padding: 22px; }
   .detail-card h3, .service-hub-card h2 { font-size: 19px; margin: 16px 0 9px; }
+  .detail-card p, .service-hub-card p, .case-card__body p, .case-card__body li { font-size: 14px; line-height: 1.65; }
   .case-card--wide { grid-column: auto; display: flex; }
   .case-card__visual { min-height: 150px; }
   .case-card__body { padding: 21px; }
