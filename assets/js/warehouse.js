@@ -3,19 +3,21 @@ let THREE;
 const canvas=document.querySelector('#warehouse3d');if(!canvas)return;
 const loading=document.querySelector('#model-loading');
 let renderer,scene,camera,root,drag=false,lastX=0,lastY=0,rotX=-.48,rotY=.72,zoom=1.0;
-const groups={structure:new THREE.Group(),fire:new THREE.Group(),sprinkler:new THREE.Group(),smoke:new THREE.Group(),ventilation:new THREE.Group(),cable:new THREE.Group(),water:new THREE.Group(),power:new THREE.Group()};
+let groups={};
 const mat=(color,roughness=.7,metalness=.1,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,metalness,transparent,opacity,side:transparent?THREE.DoubleSide:THREE.FrontSide});
-const materials={concrete:mat(0xb9bdb3,.9),steel:mat(0x78877d,.55,.65),rack:mat(0x9a8060,.65,.45),floor:mat(0x657168,.9),red:mat(0xe4513e,.35,.5),orange:mat(0xd9a34d,.4,.5),blue:mat(0x69a8c9,.45,.4),white:mat(0xd9ded4,.55,.3),water:mat(0x54a9a0,.4,.45),power:mat(0xf0d78b,.35,.2),detector:mat(0xf0eee4,.4,.1),glass:mat(0x9eb8b0,.3,.2,true,.16),dark:mat(0x202923,.8)};
+let materials;
 function box(g,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
 function pipe(g,a,b,r,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),m);mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;g.add(mesh);return mesh}
 function beam(g,a,b,r,m){return pipe(g,a,b,r,m)}
 function point(g,x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);g.add(o);return o}
 function build(){
+groups={structure:new THREE.Group(),fire:new THREE.Group(),sprinkler:new THREE.Group(),smoke:new THREE.Group(),ventilation:new THREE.Group(),cable:new THREE.Group(),water:new THREE.Group(),power:new THREE.Group()};
+materials={concrete:mat(0xb9bdb3,.9),steel:mat(0x78877d,.55,.65),rack:mat(0x9a8060,.65,.45),floor:mat(0x657168,.9),red:mat(0xe4513e,.35,.5),orange:mat(0xd9a34d,.4,.5),blue:mat(0x69a8c9,.45,.4),white:mat(0xd9ded4,.55,.3),water:mat(0x54a9a0,.4,.45),power:mat(0xf0d78b,.35,.2),detector:mat(0xf0eee4,.4,.1),glass:mat(0x9eb8b0,.3,.2,true,.16),dark:mat(0x202923,.8)};
 scene=new THREE.Scene();scene.background=new THREE.Color(0x1b251e);scene.fog=new THREE.Fog(0x1b251e,45,95);
 camera=new THREE.PerspectiveCamera(42,1,.1,180);camera.position.set(34,27,37);
-renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia("(max-width: 700px)").matches?1.25:1.75));renderer.shadowMap.enabled=!matchMedia("(max-width: 700px)").matches;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia("(max-width: 700px)").matches?1:1.35));renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 scene.add(new THREE.HemisphereLight(0xe8f0e5,0x29352c,2.1));
-const sun=new THREE.DirectionalLight(0xffe7c0,3.2);sun.position.set(-18,34,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe7c0,2.4);sun.position.set(-18,34,22);scene.add(sun);
 const fill=new THREE.DirectionalLight(0x9fc8df,1.1);fill.position.set(20,15,-25);scene.add(fill);
 root=new THREE.Group();scene.add(root);Object.values(groups).forEach(g=>root.add(g));
 const S=groups.structure,F=groups.fire,SP=groups.sprinkler,SM=groups.smoke,V=groups.ventilation,C=groups.cable,W=groups.water,P=groups.power;
@@ -84,18 +86,18 @@ const base=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x172019,1));base
 const target=new THREE.Vector3(0,4.7,0);root.position.y=0;camera.lookAt(target);
 resize();loading.classList.add('hidden');
 }
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render()}
 function updateCamera(){const radius=47/zoom;const x=radius*Math.cos(rotX)*Math.sin(rotY),z=radius*Math.cos(rotX)*Math.cos(rotY),y=radius*Math.sin(-rotX);camera.position.set(x,y+5,z);camera.lookAt(0,4.7,0)}
-function animate(){requestAnimationFrame(animate);if(!renderer)return;updateCamera();const t=performance.now()*.001;groups.fire.children.forEach((o,i)=>{if(o.geometry&&o.geometry.type==='SphereGeometry'){const s=1+Math.sin(t*2+i)*.08;o.scale.setScalar(s)}});renderer.render(scene,camera)}
-async function startModel(){try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');build();animate()}catch(e){loading.textContent='Трёхмерная модель недоступна на этом устройстве. Состав систем описан в разделе услуг.';console.error(e)}}
+function render(){if(!renderer||!scene||!camera)return;updateCamera();renderer.render(scene,camera)}
+async function startModel(){try{THREE=await Promise.race([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Превышено время загрузки 3D-библиотеки')),12000))]);build();render()}catch(e){loading.textContent='Трёхмерная модель недоступна на этом устройстве. Состав систем описан в разделе услуг.';console.error(e)}}
 if('IntersectionObserver'in window){const modelObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){modelObserver.disconnect();startModel()}},{rootMargin:'500px'});modelObserver.observe(canvas)}else{startModel()}
-window.addEventListener('resize',resize);
+window.addEventListener('resize',resize,{passive:true});
 canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY-=(e.clientX-lastX)*.008;rotX=Math.max(-1.15,Math.min(.2,rotX+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY-=(e.clientX-lastX)*.008;rotX=Math.max(-1.15,Math.min(.2,rotX+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY;render()});
 canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.65,zoom*(e.deltaY>0?.94:1.06)))},{passive:false});
-document.querySelector('#model-reset')?.addEventListener('click',()=>{rotX=-.48;rotY=.72;zoom=1});
-document.querySelector('#model-zoom-in')?.addEventListener('click',()=>zoom=Math.min(1.65,zoom*1.12));
-document.querySelector('#model-zoom-out')?.addEventListener('click',()=>zoom=Math.max(.65,zoom/1.12));
-document.querySelectorAll('.layer-btn').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.layer;const active=btn.classList.toggle('active');groups[key].visible=active;btn.querySelector('b').textContent=active?'ВКЛ':'ВЫКЛ'}));
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.65,zoom*(e.deltaY>0?.94:1.06)));render()},{passive:false});
+document.querySelector('#model-reset')?.addEventListener('click',()=>{rotX=-.48;rotY=.72;zoom=1;render()});
+document.querySelector('#model-zoom-in')?.addEventListener('click',()=>zoom=Math.min(1.65,zoom*1.12);render()});
+document.querySelector('#model-zoom-out')?.addEventListener('click',()=>zoom=Math.max(.65,zoom/1.12);render()});
+document.querySelectorAll('.layer-btn').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.layer;const active=btn.classList.toggle('active');groups[key].visible=active;btn.querySelector('b').textContent=active?'ВКЛ':'ВЫКЛ';render()}));
 })();
