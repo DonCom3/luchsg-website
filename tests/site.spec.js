@@ -26,7 +26,7 @@ test('all public pages load without runtime errors or missing local images', asy
 test('navigation and layout fit common mobile and tablet widths', async ({ page }) => {
   for (const width of [320, 360, 375, 390, 430, 768, 980, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/services.html', '/projects.html', '/contacts.html']) {
+    for (const path of pages) {
       await page.goto(path, { waitUntil: 'domcontentloaded' });
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
