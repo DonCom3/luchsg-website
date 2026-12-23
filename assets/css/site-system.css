@@ -1051,3 +1051,10 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
  .seo-page .inner-hero h1{font-size:clamp(38px,10vw,56px)}
  .seo-page .inner-hero p{font-size:15px}
 }
+
+/* Keep the invisible canvas from blocking the instant preview controls */
+#warehouse3d{pointer-events:none}
+.model-view.is-ready #warehouse3d{pointer-events:auto}
+.model-controls{z-index:6}
+.model-corner{z-index:3}
+.model-loading{z-index:4}
