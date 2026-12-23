@@ -16,6 +16,7 @@ body {
 *, *::before, *::after { box-sizing: border-box; }
 img, picture, video, canvas, svg { max-width: 100%; }
 button, input, select, textarea { max-width: 100%; font: inherit; }
+a, button { -webkit-tap-highlight-color: rgba(216,181,106,.22); touch-action: manipulation; }
 h1, h2, h3, h4, p, a, span, strong, small { min-width: 0; }
 p, li { overflow-wrap: break-word; }
 .wrap, .container, .seo-page .wrap {
@@ -82,10 +83,10 @@ main, section, article, header, footer, nav { min-width: 0; }
 }
 .footer-nav a, .footer-legal a { overflow-wrap: anywhere; }
 .cookie-root, .cookie-banner, .cookie-settings { max-width: 100%; min-width: 0; }
-.cookie-banner { width: min(760px, calc(100vw - 32px)); }
-.cookie-settings { width: min(520px, calc(100vw - 32px)); }
+.cookie-banner { width: min(760px, calc(100vw - 32px)); bottom: calc(10px + env(safe-area-inset-bottom)); }
+.cookie-settings { width: min(520px, calc(100vw - 32px)); bottom: calc(10px + env(safe-area-inset-bottom)); }
 .cookie-actions { flex-wrap: wrap; }
-.cookie-button { min-width: 0; white-space: normal; }
+.cookie-button { min-width: 0; min-height: 44px; white-space: normal; }
 
 /* Tablet */
 @media (max-width: 980px) {
@@ -123,7 +124,7 @@ main, section, article, header, footer, nav { min-width: 0; }
   .logo-ru { gap: 8px; max-width: calc(100% - 82px); font-size: 10px; letter-spacing: .045em; }
   .logo-mark { flex: 0 0 auto; font-size: 25px; }
   .logo-ru small { font-size: 6px; letter-spacing: .09em; }
-  .nav-toggle { display: inline-flex; min-height: 40px; padding: 10px 12px; margin-left: auto; font-size: 10px; }
+  .nav-toggle { display: inline-flex; min-height: 44px; padding: 11px 14px; margin-left: auto; font-size: 10px; }
   .head-contact { display: none; }
   .nav-ru { top: 100%; padding: 10px var(--site-gutter) 18px; }
   .nav-ru a { min-height: 44px; display: flex; align-items: center; font-size: 14px; }
@@ -156,7 +157,7 @@ main, section, article, header, footer, nav { min-width: 0; }
   .model-toolbar > span { line-height: 1.5; }
   .model-view { height: clamp(280px, 92vw, 390px); }
   .model-controls { top: 10px; right: 10px; gap: 5px; }
-  .model-controls button { min-height: 40px; padding: 8px 10px; font-size: 11px; }
+  .model-controls button { min-height: 44px; padding: 9px 10px; font-size: 11px; }
   .model-corner { font-size: 6px; line-height: 1.5; }
   .layers-panel { padding: 16px 12px; }
   .layers-heading { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 8px; }
@@ -224,7 +225,8 @@ main, section, article, header, footer, nav { min-width: 0; }
   .contact-panel, .contact-card { padding: 22px 18px; }
   .contact-row { grid-template-columns: minmax(0,110px) minmax(0,1fr); gap: 10px; }
   .footer-ru .footer-top { align-items: flex-start; flex-direction: column; gap: 20px; }
-  .footer-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 16px; width: 100%; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 16px; width: 100%; }
+  .footer-nav a { display: flex; align-items: center; min-height: 44px; }
   .footer-ru .footer-bottom { align-items: flex-start; flex-direction: column; gap: 10px; }
   .footer-legal { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 10px; }
 }
