@@ -46,7 +46,7 @@ for(let x=-15;x<=15;x+=5)for(let z=-9;z<=9;z+=6){pipe(F,[x,9.3,z],[x,9.65,z],.05
 for(let x=-8;x<=8;x+=4)for(let z=-7;z<=2;z+=4){point(F,x,5.15,z,.19,materials.detector);pipe(F,[x,5.2,z],[x,5.55,z],.04,materials.orange)}
 pipe(F,[-17,8.8,-10],[17,8.8,-10],.07,materials.orange);pipe(F,[-17,8.8,-10],[-17,8.8,10],.07,materials.orange);pipe(F,[17,8.8,-10],[17,8.8,10],.07,materials.orange);
 for(const x of [-17,17])for(const z of [-10,10])point(F,x,8.8,z,.16,materials.orange);
-// Шкаф пожарной автоматики и ручные извещатели у выходов
+// Звуковые и световые оповещатели в составе общего комплекса\nfor(const x of [-14,-7,0,7,14]){box(F,x,7.4,11,.75,.32,.5,materials.orange);point(F,x,7.7,11,.12,materials.detector)}\n// Шкаф пожарной автоматики и ручные извещатели у выходов
 box(F,-17,1.5,0,.8,2,.55,materials.orange);box(F,17,1.5,0,.8,2,.55,materials.orange);
 for(const z of [-10,10])box(F,-18,1.4,z,.18,.5,.18,materials.red);
 // Автоматическое пожаротушение: магистрали и ответвления
