@@ -1167,3 +1167,25 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Prevent long inline emphasis runs from widening compact service-detail headings. */
+@media (max-width: 380px) {
+  .seo-page .inner-hero h1,
+  .seo-page .section h2,
+  .seo-page .statement h2 {
+    max-width: 100%;
+    font-size: clamp(29px, 9vw, 34px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .seo-page .inner-hero h1 em,
+  .seo-page .section h2 em,
+  .seo-page .statement h2 em {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
