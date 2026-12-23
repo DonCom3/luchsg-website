@@ -35,8 +35,10 @@ test('navigation and layout fit common mobile and tablet widths', async ({ page 
       if (dimensions.page > dimensions.viewport + 1) {
         const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')].map(el => {
           const r = el.getBoundingClientRect();
-          return { tag: el.tagName, id: el.id, className: String(el.className || '').slice(0, 100),
-            left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width),
+          return { tag: el.tagName, id: el.id, className: String(el.className || '').slice(0, 100), text: (el.textContent || '').trim().slice(0, 80),
+            parent: el.parentElement ? el.parentElement.tagName + '.' + String(el.parentElement.className || '') : '',
+            left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), width: Math.round(r.width),
+            display: getComputedStyle(el).display, position: getComputedStyle(el).position,
             scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
         }).filter(x => x.right > innerWidth + 1 || x.left < -1)
           .sort((a,b) => b.right-a.right).slice(0,12));
