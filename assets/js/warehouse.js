@@ -102,7 +102,5 @@ canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY-=(e.clientX-lastX
 canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.65,zoom*(e.deltaY>0?.94:1.06)));render()},{passive:false});
 document.querySelector('#model-reset')?.addEventListener('click',()=>{rotX=-.48;rotY=.72;zoom=1;render()});
-document.querySelector('#model-zoom-in')?.addEventListener('click',()=>{zoom=Math.min(1.65,zoom*1.12);render()});
-document.querySelector('#model-zoom-out')?.addEventListener('click',()=>{zoom=Math.max(.65,zoom/1.12);render()});
 document.querySelectorAll('.layer-btn').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.layer;const active=btn.classList.toggle('active');layerState[key]=active;if(groups[key])groups[key].visible=active;btn.querySelector('b').textContent=active?'ВКЛ':'ВЫКЛ';render()}));
 })();
