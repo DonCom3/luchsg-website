@@ -1078,6 +1078,13 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
 
 @media(max-width:380px){
   .topline-ru .wrap>span:nth-child(2){display:none}
+  /* Keep the service-area heading inside the narrow mobile content column. */
+  .regional-inner, .regional-inner > div:first-child {min-width:0;max-width:100%}
+  .regional-inner h2, .regional-inner h2 span, .regional-inner h2 em {
+    max-width:100%;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
 }
 
 @media(max-width:700px){
