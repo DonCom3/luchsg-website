@@ -32,6 +32,16 @@ test('navigation and layout fit common mobile and tablet widths', async ({ page 
         viewport: document.documentElement.clientWidth,
         page: document.documentElement.scrollWidth
       }));
+      if (dimensions.page > dimensions.viewport + 1) {
+        const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')].map(el => {
+          const r = el.getBoundingClientRect();
+          return { tag: el.tagName, id: el.id, className: String(el.className || '').slice(0, 100),
+            left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width),
+            scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+        }).filter(x => x.right > innerWidth + 1 || x.left < -1)
+          .sort((a,b) => b.right-a.right).slice(0,12));
+        console.log('HORIZONTAL_OVERFLOW', width, path, JSON.stringify(offenders));
+      }
       expect(dimensions.page, width + 'px ' + path).toBeLessThanOrEqual(dimensions.viewport + 1);
     }
   }
