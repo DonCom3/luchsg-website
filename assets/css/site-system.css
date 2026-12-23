@@ -1075,3 +1075,7 @@ body.seo-page{background:#eef0ec;color:#172128;font-family:Inter,-apple-system,B
   .ring-three{width:min(360px,calc(100vw - 48px))}
   .region-map{overflow:clip;contain:paint}
 }
+
+@media(max-width:380px){
+  .topline-ru .wrap>span:nth-child(2){display:none}
+}
