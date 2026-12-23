@@ -1,18 +1,1 @@
-(() => {
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Открыть меню');
-    }));
-  }
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
-})();
+(()=>{const t=document.querySelector('.nav-toggle'),n=document.querySelector('.nav-ru');if(t&&n){t.addEventListener('click',()=>{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');t.textContent=o?'ЗАКРЫТЬ':'МЕНЮ'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='МЕНЮ'}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='МЕНЮ';t.focus()}})}const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());const privacyScript=document.createElement('script');privacyScript.src='/assets/js/privacy-consent.js';privacyScript.defer=true;document.head.append(privacyScript);document.querySelectorAll('[data-goal]').forEach(el=>el.addEventListener('click',()=>{const id=Number(document.querySelector('meta[name="yandex-metrika-id"]')?.content||0);let consent=null;try{consent=JSON.parse(localStorage.getItem('luchsg_cookie_preferences_v1')||'null')}catch{}if(consent?.analytics===true&&id>0&&typeof window.ym==='function')window.ym(id,'reachGoal',el.dataset.goal)}));})();
